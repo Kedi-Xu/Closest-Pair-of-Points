@@ -1,75 +1,14 @@
-Closest Pair of Points
-
-1. Project Overview
-This project implements and compares three algorithms for solving the Closest Pair of Points problem using Java.
-The goal is to find two points in a 2D plane with the minimum Euclidean distance between them.
-
-2. Algorithms
-Three approaches are implemented:
-
-#Brute Force
-Compares every possible pair of points.
-Time Complexity: O(n²).
-
-#Divide and Conquer (Version 1.0)
-Sorts points by their x-coordinates.
-Recursively divides the points into two halves.
-Checks points near the dividing line.
-Sorts the strip by y-coordinates at each recursive level.
-Time Complexity: O(n log² n).
-
-#Optimized Divide and Conquer (Version 2.0)
-Sorts points by x-coordinates and y-coordinates before recursion.
-Divides the y-sorted points while preserving their order.
-Reduces repeated sorting during recursive calls.
-Time Complexity: O(n log n).
-
-
-3. Implementation
-The project is implemented in Java.
-The main components include:
-
-#ClosestPair: Main program and algorithm implementations.
-
-#Point: Represents a point with x and y coordinates.
-
-#ClosestPairResult: Stores the closest pair and its distance.
-
-
-4. Testing
-The program supports two input modes:
-
-#FIXED: Uses manually defined points for testing.
-
-#RANDOM: Generates random points using a fixed seed.
-
-The default configuration uses 500 randomly generated points.
-The program compares the results of all three algorithms to check whether they produce the same minimum distance.
-
-5. Performance Comparison
-The benchmark includes:
-
-5 warm-up runs.
-30 measurement runs for each algorithm.
-Average running time in milliseconds.
-Correctness comparison between the three implementations.
-
-The results can be used to study the relationship between theoretical time complexity and actual execution performance.
-
-6.How to Run
-
-Requirements:
-Java 8 or later.
-
-Compile:
+最近点对（Closest Pair of Points）
+这是我在 UC Berkeley Extension 的《数据结构与算法》课程中独立完成的结课项目，我用 Java 实现了三种算法，找出二维平面上距离最近的两个点，并比较它们的运行时间。
+1.三种算法
+暴力法逐对计算点之间的距离，找出最小值。时间复杂度为 O(n²)。
+分治法 1.0 先按 x 坐标排序，再递归求出左右两半各自的最近点对。合并时将分割线附近的点按 y 坐标排序，检查分属两边的点是否更近。时间复杂度为 O(n log² n)。
+分治法 2.0 在递归前分别按 x 和 y 坐标排序，划分左右两半时保留 y 坐标顺序，省去合并时的重复排序。时间复杂度为 O(n log n)。
+2.测试
+FIXED 模式下使用手动输入的坐标，RANDOM 模式使用固定的随机种子，默认生成 500 个点。
+3.代码结构
+ClosestPair 包含程序入口和三种算法，Point 保存点的坐标，ClosestPairResult 保存最近的两个点及其距离。
+运行方法
+需要 JDK 8 或更高版本。在项目根目录依次执行下面两条命令。
 javac src/ClosestPair.java
-
-Run:
 java -cp src ClosestPair
-
-7. Technologies
-
-Java
-Algorithms and Data Structures
-Computational Geometry
-
